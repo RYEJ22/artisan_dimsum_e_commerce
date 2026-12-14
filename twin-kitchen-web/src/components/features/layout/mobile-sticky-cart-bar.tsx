@@ -1,14 +1,20 @@
 "use client";
 
 import type { ReactElement } from "react";
+import { usePathname } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
 import { formatRupiah } from "@/lib/format";
 import { useCart } from "@/components/features/cart/cart-provider";
 
 export function MobileStickyCartBar(): ReactElement | null {
+  const pathname = usePathname();
   const { totalCount, subtotal, openDrawer } = useCart();
 
-  if (totalCount === 0) {
+  if (
+    totalCount === 0 ||
+    pathname.startsWith("/checkout") ||
+    pathname.startsWith("/order")
+  ) {
     return null;
   }
 

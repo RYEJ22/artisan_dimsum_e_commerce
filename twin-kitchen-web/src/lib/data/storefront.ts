@@ -9,6 +9,22 @@ import type { Database } from "@/types/database.types";
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 type ProductVariantRow = Database["public"]["Tables"]["product_variants"]["Row"];
 type StoreSettingsRow = Database["public"]["Tables"]["store_settings"]["Row"];
+type ShippingZoneRow = Database["public"]["Tables"]["shipping_zones"]["Row"];
+
+export interface ShippingZoneData {
+  readonly id: string;
+  readonly code: string;
+  readonly name: string;
+  readonly description: string;
+  readonly flatFee: number;
+  readonly supportsSteamed: boolean;
+  readonly supportsCod: boolean;
+}
+
+export interface ShippingZonesResult {
+  readonly zones: readonly ShippingZoneData[];
+  readonly isSampleData: boolean;
+}
 
 export interface StoreSettingsData {
   readonly storeName: string;
@@ -43,6 +59,49 @@ export const SAMPLE_STORE_SETTINGS: StoreSettingsData = {
     "Batch Frozen Singaparna & Tasikmalaya dikirim setiap Rabu & Sabtu",
   isSampleData: true,
 };
+
+export const SAMPLE_SHIPPING_ZONES: readonly ShippingZoneData[] = [
+  {
+    id: "taraju_pickup",
+    code: "taraju_pickup",
+    name: "Ambil di Dapur Taraju",
+    description:
+      "Ambil langsung di dapur keluarga Twin Kitchen, Kec. Taraju 46474 (kukus hangat & frozen).",
+    flatFee: 0,
+    supportsSteamed: true,
+    supportsCod: true,
+  },
+  {
+    id: "taraju_local",
+    code: "taraju_local",
+    name: "Kurir Lokal Taraju",
+    description:
+      "Diantar langsung oleh kurir lokal area Kecamatan Taraju & sekitarnya (kukus hangat & frozen).",
+    flatFee: 8000,
+    supportsSteamed: true,
+    supportsCod: true,
+  },
+  {
+    id: "tasik_batch",
+    code: "tasik_batch",
+    name: "Batch Frozen Singaparna / Tasikmalaya",
+    description:
+      "Pengiriman terjadwal setiap Rabu & Sabtu khusus kemasan frozen vakum.",
+    flatFee: 15000,
+    supportsSteamed: false,
+    supportsCod: false,
+  },
+  {
+    id: "luar_kota_nextday",
+    code: "luar_kota_nextday",
+    name: "Ekspedisi Next-Day Luar Kota",
+    description:
+      "Pengiriman Bandung & luar kota via ekspedisi next-day khusus kemasan frozen vakum.",
+    flatFee: 25000,
+    supportsSteamed: false,
+    supportsCod: false,
+  },
+];
 
 function mapVariantRow(row: ProductVariantRow): ProductVariantItem {
   return {
@@ -229,4 +288,52 @@ export async function getProductBySlug(
     storeSettings,
     isSampleData: catalog.isSampleData,
   };
+}
+
+function mapShippingZoneRow(row: ShippingZoneRow): ShippingZoneData {
+  return {
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    description: row.description,
+    flatFee: row.flat_fee,
+    supportsSteamed: row.supports_steamed,
+    supportsCod: row.supports_cod,
+  };
+}
+
+export async function getShippingZones(): Promise<ShippingZonesResult> {
+  const env = readOptionalSupabasePublicEnv();
+  if (!env) {
+    return {
+      zones: SAMPLE_SHIPPING_ZONES,
+      isSampleData: true,
+    };
+  }
+
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("shipping_zones")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      return {
+        zones: SAMPLE_SHIPPING_ZONES,
+        isSampleData: true,
+      };
+    }
+
+    return {
+      zones: data.map(mapShippingZoneRow),
+      isSampleData: false,
+    };
+  } catch {
+    return {
+      zones: SAMPLE_SHIPPING_ZONES,
+      isSampleData: true,
+    };
+  }
 }
