@@ -1,0 +1,84 @@
+/*
+ * Visual identity from CORE_CONTEXT (Clean Editorial Light-Mode). Map these
+ * custom properties to the semantic tokens in DESIGN.md once they exist.
+ * Colors are space-separated RGB channels so alpha can be applied with `/`.
+ */
+.hero {
+  --hero-surface: 255 255 255; /* surface (default; map to DESIGN.md) */
+  --hero-ink: 17 24 39;
+  --hero-ink-soft: 55 65 81;
+  --hero-accent: 37 99 235; /* accent (default; map to DESIGN.md) */
+  --hero-accent-hover: 29 78 216;
+  min-height: 32rem;
+  min-height: clamp(32rem, 100svh, 60rem);
+}
+
+/*
+ * Light editorial overlay. Below 64rem the copy spans the full width, so the
+ * wash is uniform. From 64rem the copy sits on the left and the photo opens up
+ * on the right. Opacity stops are chosen so body copy keeps at least 4.5:1
+ * contrast even over a pure black photo pixel.
+ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: rgb(var(--hero-surface) / 0.8);
+}
+
+@media (min-width: 64rem) {
+  .overlay {
+    background: linear-gradient(
+      to right,
+      rgb(var(--hero-surface) / 0.9) 0%,
+      rgb(var(--hero-surface) / 0.8) 70%,
+      rgb(var(--hero-surface) / 0.15) 100%
+    );
+  }
+}
+
+.headline {
+  color: rgb(var(--hero-ink));
+  font-family: var(--font-serif, ui-serif, Georgia, 'Times New Roman', serif);
+}
+
+.description {
+  color: rgb(var(--hero-ink-soft));
+}
+
+/* Dark ink on orange keeps 5:1 contrast; white on this orange would only reach 3.5:1. */
+.ctaPrimary {
+  background: rgb(var(--hero-accent));
+  color: rgb(var(--hero-ink));
+  transition: background-color 150ms ease-out;
+}
+
+.ctaPrimary:hover {
+  background: rgb(var(--hero-accent-hover));
+}
+
+.ctaSecondary {
+  color: rgb(var(--hero-ink));
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-thickness 150ms ease-out;
+}
+
+.ctaSecondary:hover {
+  text-decoration-thickness: 2px;
+}
+
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible {
+  outline: 2px solid rgb(var(--hero-ink));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaPrimary,
+  .ctaSecondary {
+    transition: none;
+  }
+}

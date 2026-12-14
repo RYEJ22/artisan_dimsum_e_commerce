@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak &amp; Lokasi — Dapur BiteBite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF7F2',
+        'charcoal-ink': '#1E1E1E',
+        'chili-red': '#D93829',
+        'bamboo-gold': '#E5A93C',
+        'soft-beige': '#EDE5D9',
+        'primary': '#D93829',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B81F15',
+        'primary-container': '#FFDAD5',
+        'on-primary-container': '#410000',
+        'secondary': '#E5A93C',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#281900',
+        'surface': '#FAF7F2',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE5D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface': '#1E1E1E',
+        'on-surface-variant': '#474743',
+        'outline': '#787773',
+        'outline-variant': '#CDC6BA',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .cartoon-card-shadow { box-shadow: 4px 4px 0 0 #1E1E1E; }
+    .cartoon-pill-shadow { box-shadow: 2px 2px 0 0 #1E1E1E; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FLOATING PILL NAVIGATION -->
+    <header class="sticky top-4 z-40 px-gutter-lg pointer-events-none">
+      <div class="pointer-events-auto max-w-[1160px] mx-auto px-gutter-lg h-16 rounded-full bg-surface border-2 border-charcoal-ink shadow-sm flex items-center justify-between gap-gutter-lg">
+        <a href="../dimsum-desktop/DimsumKeluargaDesktop.html" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal-ink rounded-full px-1">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0 transition-transform duration-state-change group-hover:-translate-y-0.5">
+            <rect x="6" y="29" width="32" height="9" rx="4" fill="#E5A93C" stroke="#1E1E1E" stroke-width="2.2"></rect>
+            <line x1="12" y1="33.5" x2="32" y2="33.5" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"></line>
+            <path d="M10 29C10 19.5 15.2 13 22 13C28.8 13 34 19.5 34 29H10Z" fill="#FAF7F2" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="round"></path>
+            <path d="M18 14.5C19 16.5 20 17.5 22 17.5C24 17.5 25 16.5 26 14.5" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="18" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+            <circle cx="26" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+            <path d="M20 25C21 26.2 23 26.2 24 25" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="15.2" cy="24.2" r="1.6" fill="#D93829" fill-opacity="0.35"></circle>
+            <circle cx="28.8" cy="24.2" r="1.6" fill="#D93829" fill-opacity="0.35"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg leading-none text-on-surface">Dapur BiteBite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dimsum Keluarga</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#menu" data-design-text-token="label-lg" class="px-4 py-2 rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors duration-state-change">Menu</a>
+          <a href="../dimsum-tentang-desktop/TentangKamiDesktop.html" data-design-text-token="label-lg" class="px-4 py-2 rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors duration-state-change">Tentang Kami</a>
+          <a href="../dimsum-kontak-desktop/KontakDesktop.html" aria-current="page" data-design-text-token="label-lg" class="px-4 py-2 rounded-full bg-surface-container font-label text-label-lg text-on-surface">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-cart-btn" type="button" aria-label="Buka keranjang belanja" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border-2 border-charcoal-ink transition-colors duration-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal-ink">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-6 h-6 px-1 rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2 rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal-ink focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Pesan Sekarang</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HEADER KONTAK -->
+      <section class="max-w-[1200px] mx-auto px-gutter-lg pt-section pb-gutter-xl">
+        <div class="flex flex-col items-start gap-gutter-md max-w-2xl">
+          <div class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container border border-charcoal-ink">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Respon Cepat • Selasa–Minggu 09.00–20.00 WIB</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+            Hubungi Dapur BiteBite
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Mau tanya stok kukusan hari ini, pesan paket arisan atau hampers keluarga, atau ambil langsung di dapur Bintaro? Tim dapur kami siap membantu.
+          </p>
+        </div>
+
+        <!-- 3 KARTU KONTAK MENGAMBANG -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-gutter-lg gap-y-gutter-xl py-gutter-xl items-stretch">
+          <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-lg gap-gutter-md -rotate-1 lg:-translate-y-1 transition-transform duration-state-change hover:rotate-0">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-success-container text-on-success-container border-2 border-charcoal-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              </span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">WhatsApp Pemesanan</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Balasan cepat untuk cek stok harian, katering acara, dan info pengiriman.
+              </p>
+              <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">+62 812-3456-7890</span>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;contact-wa-feedback&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-[44px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Chat WhatsApp</span>
+            </button>
+          </article>
+
+          <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-lg gap-gutter-md rotate-1 lg:translate-y-2 transition-transform duration-state-change hover:rotate-0">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container border-2 border-charcoal-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+              </span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Alamat Dapur &amp; Pickup</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Jl. Maleo Raya Blok JC2 No. 14, Bintaro Jaya Sektor 7, Tangerang Selatan.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tersedia parkir motor &amp; mobil untuk ambil sendiri</span>
+            </div>
+            <span data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">directions_car</span>
+              <span>Bintaro Sektor 7</span>
+            </span>
+          </article>
+
+          <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-lg gap-gutter-md -rotate-1 lg:-translate-y-1 transition-transform duration-state-change hover:rotate-0">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container border-2 border-charcoal-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              </span>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Jam Buka &amp; Pengiriman</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Selasa–Minggu, 09.00–20.00 WIB. Hari Senin libur produksi dapur.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Instan &amp; Sameday seluruh Jabodetabek</span>
+            </div>
+            <span data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+              <span>Dikirim Hangat / Vakum</span>
+            </span>
+          </article>
+        </div>
+
+        <p id="contact-wa-feedback" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-4 py-2.5" role="status">
+          Membuka chat WhatsApp Dapur BiteBite (+62 812-3456-7890)...
+        </p>
+      </section>
+
+      <!-- FORM PESAN & FAQ -->
+      <section class="bg-surface-container-low border-t-2 border-charcoal-ink py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Contact Form -->
+          <div class="lg:col-span-7 bg-surface rounded-xl border-2 border-charcoal-ink cartoon-card-shadow p-gutter-xl">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-1">Kirim Pesan atau Pesanan Acara</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+              Isi detail singkat di bawah ini, lalu kirimkan langsung ke WhatsApp dapur kami.
+            </p>
+
+            <form onsubmit="submitContactForm(event)" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="c-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nama Lengkap</label>
+                  <input id="c-name" type="text" required placeholder="Contoh: Nadia Putri" class="rounded-md border-2 border-charcoal-ink bg-surface px-3 py-2.5 font-body text-body-md text-on-surface">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="c-wa" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nomor WhatsApp</label>
+                  <input id="c-wa" type="tel" required placeholder="0812-xxxx-xxxx" class="rounded-md border-2 border-charcoal-ink bg-surface px-3 py-2.5 font-body text-body-md text-on-surface tabular-nums">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="c-topic" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Keperluan</label>
+                <select id="c-topic" class="rounded-md border-2 border-charcoal-ink bg-surface px-3 py-2.5 font-body text-body-md text-on-surface">
+                  <option value="harian">Tanya Stok Menu Harian</option>
+                  <option value="acara">Pesanan Arisan / Acara Keluarga</option>
+                  <option value="hampers">Pesan Hampers &amp; Kartu Ucapan</option>
+                  <option value="saran">Masukan &amp; Saran</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="c-msg" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pesan</label>
+                <textarea id="c-msg" rows="4" required placeholder="Tuliskan perkiraan jumlah porsi, tanggal acara, atau pertanyaan Anda..." class="rounded-md border-2 border-charcoal-ink bg-surface px-3 py-2.5 font-body text-body-md text-on-surface"></textarea>
+              </div>
+
+              <button type="submit" class="w-full min-h-[48px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Kirim Pesan via WhatsApp</span>
+              </button>
+
+              <p id="c-form-status" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-3 py-2" role="status">
+                Pesan Anda sudah siap! Tim Dapur BiteBite akan membalas maksimal 15 menit di jam operasional.
+              </p>
+            </form>
+          </div>
+
+          <!-- Right: FAQ Ringkas -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pertanyaan Umum</h2>
+
+            <div class="p-gutter-md rounded-lg bg-surface border-2 border-charcoal-ink flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Berapa minimal pesan untuk acara arisan?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Tidak ada minimal order kaku. Untuk pesanan di atas 10 porsi, mohon konfirmasi H-1 agar kami siapkan klakat khusus.
+              </p>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface border-2 border-charcoal-ink flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Berapa lama daya tahan dimsum frozen?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Kemasan vakum tahan hingga 3 minggu di freezer suhu -18°C. Cukup kukus 8–10 menit sebelum disajikan.
+              </p>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface border-2 border-charcoal-ink flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Apakah bisa kirim ke luar Bintaro?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Ya, kami melayani pengiriman Instan dan Sameday ke seluruh wilayah Jakarta, Tangerang, Depok, dan Bekasi.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal-ink text-warm-cream border-t-2 border-charcoal-ink">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="34" height="34" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <rect x="6" y="29" width="32" height="9" rx="4" fill="#E5A93C" stroke="#FAF7F2" stroke-width="2.2"></rect>
+                <path d="M10 29C10 19.5 15.2 13 22 13C28.8 13 34 19.5 34 29H10Z" fill="#FAF7F2" stroke="#FAF7F2" stroke-width="2.2"></path>
+                <circle cx="18" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+                <circle cx="26" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+                <path d="M20 25C21 26.2 23 26.2 24 25" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-warm-cream">Dapur BiteBite</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-beige max-w-sm">
+              Dimsum keluarga homemade yang dibuat segar setiap hari dengan 100% bahan halal pilihan.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-bamboo-gold">Navigasi</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../dimsum-desktop/DimsumKeluargaDesktop.html#menu" data-design-text-token="body-md" class="font-body text-body-md text-warm-cream hover:text-bamboo-gold">Menu Dimsum</a></li>
+              <li><a href="../dimsum-tentang-desktop/TentangKamiDesktop.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-cream hover:text-bamboo-gold">Tentang Kami</a></li>
+              <li><a href="../dimsum-kontak-desktop/KontakDesktop.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-cream hover:text-bamboo-gold">Kontak &amp; Jam Buka</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-bamboo-gold">Pesan &amp; Info Dapur</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-beige">WhatsApp: <span class="font-semibold text-warm-cream">+62 812-3456-7890</span></p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-beige">Instagram &amp; TikTok: @dapurbitebite</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-beige">Bintaro Jaya Sektor 7, Tangerang Selatan • Buka Selasa–Minggu, 09.00–20.00 WIB</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-beige">© 2026 Dapur BiteBite. Usaha Kuliner Keluarga Indonesia.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-beige">Pengiriman Instan &amp; Sameday Jabodetabek</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- CART DRAWER -->
+  <dialog id="cart-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-title" class="m-0 ml-auto h-full max-h-none w-full max-w-md bg-surface text-on-surface border-l-2 border-charcoal-ink p-0 backdrop:bg-charcoal-ink/40">
+    <div class="flex flex-col h-full">
+      <header class="flex items-center justify-between p-gutter-lg border-b-2 border-charcoal-ink bg-surface-container-low">
+        <h2 id="drawer-right-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Keranjang Belanja</h2>
+        <button id="close-cart-btn" type="button" aria-label="Tutup keranjang" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border-2 border-charcoal-ink hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between p-gutter-md rounded-md bg-surface border-2 border-charcoal-ink">
+          <div>
+            <div class="font-title text-title-md">Siomay Ayam Udang</div>
+            <div class="font-body text-body-md text-on-surface-variant">Isi 4 pcs • Rp22.000</div>
+          </div>
+          <span class="font-label text-label-lg tabular-nums">x1</span>
+        </div>
+        <div class="flex items-center justify-between p-gutter-md rounded-md bg-surface border-2 border-charcoal-ink">
+          <div>
+            <div class="font-title text-title-md">Hakau Udang Utuh</div>
+            <div class="font-body text-body-md text-on-surface-variant">Isi 4 pcs • Rp25.000</div>
+          </div>
+          <span class="font-label text-label-lg tabular-nums">x1</span>
+        </div>
+      </div>
+      <footer class="p-gutter-lg border-t-2 border-charcoal-ink bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-lg text-on-surface-variant">Subtotal</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">Rp47.000</span>
+        </div>
+        <a href="../dimsum-checkout-desktop/CheckoutDesktop.html" class="w-full inline-flex items-center justify-center min-h-[48px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg hover:bg-primary-hover">
+          <span>Lanjut ke Checkout</span>
+        </a>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    const drawer = document.getElementById('cart-drawer');
+    document.getElementById('open-cart-btn').addEventListener('click', () => drawer.showModal());
+    document.getElementById('close-cart-btn').addEventListener('click', () => drawer.close());
+    function submitContactForm(e) {
+      e.preventDefault();
+      document.getElementById('c-form-status').classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,5 @@
+# ai-project-toolkit: skills load on demand, not indexed
+.claude/skills/
+.agents/skills/
+offline/
+design-reference/

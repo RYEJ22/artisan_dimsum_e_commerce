@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dapur — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF7F2',
+        'charcoal-ink': '#1E1E1E',
+        'chili-red': '#D93829',
+        'bamboo-gold': '#E5A93C',
+        'soft-beige': '#EDE5D9',
+        'primary': '#D93829',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B81F15',
+        'primary-container': '#FFDAD5',
+        'on-primary-container': '#410000',
+        'secondary': '#E5A93C',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#281900',
+        'surface': '#FAF7F2',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE5D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface': '#1E1E1E',
+        'on-surface-variant': '#474743',
+        'outline': '#787773',
+        'outline-variant': '#CDC6BA',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- FLOATING PILL MOBILE ADMIN HEADER -->
+    <header class="sticky top-3 z-40 px-gutter-md pointer-events-none">
+      <div class="pointer-events-auto px-3 h-14 rounded-full bg-surface border-2 border-charcoal-ink shadow-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pl-1">
+          <svg width="26" height="26" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="6" y="29" width="32" height="9" rx="4" fill="#E5A93C" stroke="#1E1E1E" stroke-width="2.2"></rect>
+            <path d="M10 29C10 19.5 15.2 13 22 13C28.8 13 34 19.5 34 29H10Z" fill="#FAF7F2" stroke="#1E1E1E" stroke-width="2.2"></path>
+            <circle cx="18" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+            <circle cx="26" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Admin Dapur</span>
+        </div>
+
+        <button id="m-store-btn" type="button" onclick="toggleMStore()" class="px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success font-label text-label-sm">
+          Toko Buka
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- COMPACT KPI ROW -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">Pesanan Hari Ini</span>
+          <span class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">18</span>
+        </div>
+        <div class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant">Menu Tersedia</span>
+          <span id="m-kpi-avail" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">6 / 7</span>
+        </div>
+      </div>
+
+      <!-- MENU AVAILABILITY LIST -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Ketersediaan Menu</h1>
+          <a href="../dimsum-mobile/DimsumKeluargaMobile.html" class="font-label text-label-sm text-primary-hover underline">Lihat Toko</a>
+        </div>
+
+        <div id="m-admin-list" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM NAV -->
+    <nav aria-label="Navigasi admin" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t-2 border-charcoal-ink px-gutter-md py-2 flex items-center justify-around">
+      <button type="button" class="flex flex-col items-center text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+        <span>Stok Menu</span>
+      </button>
+      <a href="../dimsum-status-mobile/StatusPesananMobile.html" class="flex flex-col items-center text-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        <span>Pesanan (4)</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="e55456aba6a4cf03===../../images/siomay_ayam.jpg|||e00e4ba94eed9ce0===../../images/hakau_udang.jpg|||b4b413b09f825d0e===../../images/ekado_telur.jpg|||66549f840d1e3a45===../../images/lumpia_kulit_tahu.jpg|||4416d07a5a2791a1===../../images/dimsum_frozen.jpg|||d0a4199cd837f1f3===../../images/paket_hemat_bundle.jpg">
+    const mItems = [
+      { name: 'Siomay Ayam Udang', price: 22000, stock: 24, avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3CKWd9q9oHlmFXCBKYN3nm0EtW9JHLUJRgTzXPaCt5gNJhYKjmHFvTqTHnJb2wWigucN9q3uQEBav1thRu2O2wr5oUYc15Ibxz7J5dY5um6QwSMX8yJbTma8Rin63ozOHgORwB2Je1Ym4-T3Mr75d1qR0FZCzykSfw-8xUus1K192wjWSc-dn-QLdVEElANUPGRhSqCMk_QppOfSRdgf3svTKAs-ZQLMP9KkLGs_TJyZ6mlU' },
+      { name: 'Hakau Udang Utuh', price: 25000, stock: 16, avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbOQmOCJYZCNi6B2awA0f4a1eQ8EX9RZFVcw9TofKLRkaUdE8GwYlr3n5PMHvRVQ2W7qsNf8kfDcsrQdYOdV8jFDN7lEg7YZkYpSj6AbCAtDgIE2qetaDK_Z62oIyniZiTF1zPw1X7lP-Jgspwm6iSmq1KzbA3YBDaG3AtDcq04ts9SaOMnHoEQl8uaFtA7vfxTRxZjCjQssGmIj8LMo3QNXQ9TboSGfmtDUzoikrO-8LDfSY' },
+      { name: 'Ekado Telur Puyuh', price: 23000, stock: 0, avail: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDiBmNt7SiETfdWIkAm9IL7LNdniAkxd2ofneP9OTJFu0d2xrsswNuNl8kqVMK6U1nO-gf4jgiIoW8PFms989nQk8xBqJXxYaLjvwHilou6CJ7lSVmNtGfpgdxkD-046Y8lZz_tPOmJb5iRkXwY_LSMpvvtxe5CDfl4KinTHTQvq-t4yHULRcNcY4uAMkd0C2wurkINCC4Snu1VEFWB5kBUTLsPpKdickprKgYoVMo9XTXADQ' },
+      { name: 'Lumpia Kulit Tahu', price: 24000, stock: 14, avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsOg2QyTjRgYnrxGE21mgvpKWqcsUlpNqn6kQNHjcwAuO7DJdEeYjoe9g1TAj763AlXuZC2gug1ynFCMPzS2U8G4aqrzo9ivPOZKU1TTLOuKRaRY6D2U8Eh-yOI6klpanF3T03Ob_qCVbz2Hi5KVHceXLLkzrouBypId5JO8WlbNSLimu4QaZ0LPlfrp1Yc4TqcJI7bhcyjuOOA5sQf6xGvBMyEafivGibL1i9i5pBbsYnPM8_G0BZhpZh' },
+      { name: 'Dimsum Frozen Mix', price: 55000, stock: 18, avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiPpL7KqNRnsQJXti69k0eeLJlEg4mGxfZNAOKF4nDQ77z34S8j5Q9C4y4jKE2apDUKkhvrtsuysy-hjdoFLdOIGyvrR-qvxZZfG_iZwTVSsuhthBV1ek9aGo8S5Bgt_ZC2A-LrCx35aDSJu4os7F2FqVkiiV1DGutqIMiee3Cz7RjJuDFkBstXOsE9dpzwut3kjxcYL90Mulk6M-DcKHHtz7It0vfFQ9IevN9drqgjToHE4WswQ' },
+      { name: 'Paket Hemat Keluarga', price: 95000, stock: 9, avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrASs-Gpfm_9sQglfKbUSElfiLQ1CP2DiaB38fNHRLJFlfwGM8XIovYjsukniOnc1itYvaVlfEfO17MYNKtPaTC956mEcQpw4qSuxX7PHDEfiF5SdUGmntfTb7EnlDRp5vjnKpcU94-WoPl-BrPOhcYGP3FNJ1rXdnJtR_mdpEEEEUtG7o9e5GWjEMzp753IxbHIjnD4JfgCuoSEgiHX6yBqaMwHywMAkfJ1F7rdes4BdRV-0f9w6DxJ_tlJcw' }
+    ];
+    let mStoreOpen = true;
+
+    function renderMAdmin() {
+      const box = document.getElementById('m-admin-list');
+      box.innerHTML = mItems.map((it, idx) => `
+        <article class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="${it.img}" alt="${it.name}" class="w-14 h-14 object-cover rounded-md border border-outline-variant ${it.avail ? '' : 'grayscale'}">
+            <div class="flex-1">
+              <div class="font-title text-title-md text-on-surface">${it.name}</div>
+              <div class="font-body text-body-md text-on-surface-variant tabular-nums">Rp${it.price.toLocaleString('id-ID')} • Sisa ${it.stock} porsi</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm border ${it.avail ? 'bg-success-container text-on-success-container border-success' : 'bg-error-container text-on-error-container border-error'}">
+              ${it.avail ? 'Tersedia' : 'Habis Terjual'}
+            </span>
+            <button type="button" onclick="toggleMItem(${idx})" class="min-h-[40px] px-4 rounded-full border-2 border-charcoal-ink font-label text-label-sm ${it.avail ? 'bg-surface text-on-surface' : 'bg-primary text-on-primary'}">
+              ${it.avail ? 'Tandai Habis' : 'Aktifkan'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+      const cnt = mItems.filter(x => x.avail).length;
+      document.getElementById('m-kpi-avail').textContent = `${cnt} / ${mItems.length}`;
+    }
+
+    function toggleMItem(i) {
+      mItems[i].avail = !mItems[i].avail;
+      if (mItems[i].avail && mItems[i].stock === 0) mItems[i].stock = 10;
+      renderMAdmin();
+    }
+
+    function toggleMStore() {
+      mStoreOpen = !mStoreOpen;
+      const b = document.getElementById('m-store-btn');
+      b.textContent = mStoreOpen ? 'Toko Buka' : 'Toko Tutup';
+      b.className = mStoreOpen
+        ? 'px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success font-label text-label-sm'
+        : 'px-3 py-1 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-sm';
+    }
+    renderMAdmin();
+  </script>
+
+
+</body></html>

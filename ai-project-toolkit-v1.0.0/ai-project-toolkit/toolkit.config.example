@@ -1,0 +1,31 @@
+# Fill in the values, save this file as toolkit.config, then run:
+#   bash setup.sh --config toolkit.config /path/to/your-project
+# One line per key. Keep each value on a single line. Leave a value empty to fill it by hand later.
+# Values replace the {{KEY}} markers in the files setup.sh installs for the first time.
+
+# The product name.
+PROJECT_NAME=""
+# One sentence: what it is and who it is for.
+PROJECT_TAGLINE=""
+# The next milestone, for example: MVP, public launch, demo for investors.
+END_GOAL=""
+# The person or team who owns decisions.
+OWNER=""
+# Planned start date, for example: Monday, 2 March 2026.
+START_DATE=""
+# Language of all user-facing text, for example: English or Bahasa Indonesia.
+UI_LANGUAGE=""
+# Product voice, for example: friendly and concise.
+UI_TONE=""
+# Visual theme in a few words, for example: Clean editorial light mode.
+THEME=""
+# Page background color, for example: #FFFFFF.
+SURFACE_HEX=""
+# Main text color, for example: #111827.
+INK_HEX=""
+# Accent color, for example: #2563EB.
+ACCENT_HEX=""
+# Production site address used for OG tags and canonical URLs, for example: https://example.com.
+PRODUCTION_DOMAIN=""
+# Currency used in business documents, for example: USD or IDR.
+CURRENCY=""

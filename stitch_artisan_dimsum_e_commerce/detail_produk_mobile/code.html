@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siomay Ayam Udang — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF7F2',
+        'charcoal-ink': '#1E1E1E',
+        'chili-red': '#D93829',
+        'bamboo-gold': '#E5A93C',
+        'soft-beige': '#EDE5D9',
+        'primary': '#D93829',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B81F15',
+        'primary-container': '#FFDAD5',
+        'on-primary-container': '#410000',
+        'secondary': '#E5A93C',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#281900',
+        'surface': '#FAF7F2',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE5D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface': '#1E1E1E',
+        'on-surface-variant': '#474743',
+        'outline': '#787773',
+        'outline-variant': '#CDC6BA',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .cartoon-card-shadow { box-shadow: 4px 4px 0 0 #1E1E1E; }
+    .cartoon-pill-shadow { box-shadow: 2px 2px 0 0 #1E1E1E; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- FLOATING PILL DETAIL HEADER -->
+    <header class="sticky top-3 z-40 px-gutter-md pointer-events-none">
+      <div class="pointer-events-auto px-3 h-14 rounded-full bg-surface border-2 border-charcoal-ink shadow-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../dimsum-mobile/DimsumKeluargaMobile.html" aria-label="Kembali ke beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-charcoal-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Detail Produk</span>
+        <button id="m-fav-btn" type="button" onclick="toggleMobileFav(this)" aria-label="Simpan favorit" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-charcoal-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite_border</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- PRODUCT IMAGE -->
+      <div class="relative rounded-xl border-2 border-charcoal-ink bg-surface-container p-gutter-sm">
+        <img id="m-main-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA3CKWd9q9oHlmFXCBKYN3nm0EtW9JHLUJRgTzXPaCt5gNJhYKjmHFvTqTHnJb2wWigucN9q3uQEBav1thRu2O2wr5oUYc15Ibxz7J5dY5um6QwSMX8yJbTma8Rin63ozOHgORwB2Je1Ym4-T3Mr75d1qR0FZCzykSfw-8xUus1K192wjWSc-dn-QLdVEElANUPGRhSqCMk_QppOfSRdgf3svTKAs-ZQLMP9KkLGs_TJyZ6mlU" alt="Siomay Ayam Udang" class="w-full h-64 object-cover rounded-lg border border-outline-variant">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-secondary text-on-secondary border border-charcoal-ink font-label text-label-sm">Favorit Pelanggan</span>
+      </div>
+
+      <!-- TITLE & PRICE -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="self-start px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success font-label text-label-sm">Tersedia • Dikukus Segar</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Siomay Ayam Udang
+        </h1>
+        <span id="m-detail-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp22.000</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Paha ayam giling lembut berpadu udang kupas segar dan taburan wortel parut. Sudah termasuk 1 sachet chili oil rumahan.
+        </p>
+      </div>
+
+      <!-- PORTION SELECTOR -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pilih Porsi</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="setMobilePortion(this, 22000, &#39;Isi 4 pcs&#39;)" class="mp-btn min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm">Isi 4 pcs</button>
+          <button type="button" onclick="setMobilePortion(this, 42000, &#39;Isi 8 pcs&#39;)" class="mp-btn min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">Isi 8 pcs</button>
+          <button type="button" onclick="setMobilePortion(this, 60000, &#39;Isi 12 pcs&#39;)" class="mp-btn min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">Isi 12 pcs</button>
+        </div>
+      </div>
+
+      <!-- SAUCE SELECTOR -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pilih Saus</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="setMobileSauce(this, &#39;Chili Oil&#39;)" class="ms-btn min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm">Chili Oil</button>
+          <button type="button" onclick="setMobileSauce(this, &#39;Asam Manis&#39;)" class="ms-btn min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">Asam Manis</button>
+        </div>
+      </div>
+
+      <!-- HALAL & STORAGE -->
+      <div class="p-gutter-md rounded-lg bg-surface-container-low border-2 border-charcoal-ink flex flex-col gap-1">
+        <div class="flex items-center gap-1.5 text-success">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">100% Bahan Halal &amp; Tanpa Pengawet</h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Paha ayam halal, udang kupas segar, minyak wijen, tepung tang mien. Bebas babi &amp; tanpa mirin.
+        </p>
+      </div>
+
+      <!-- RELATED ITEMS (FLOATING ASYMMETRICAL HORIZONTAL) -->
+      <section class="pt-gutter-md border-t-2 border-charcoal-ink flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cocok Dinikmati Bersama</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">Geser →</span>
+        </div>
+
+        <div class="flex flex-row items-stretch gap-gutter-md overflow-x-auto snap-x snap-mandatory py-4 px-1">
+          <article class="shrink-0 w-72 snap-start flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm -rotate-1 translate-y-1">
+            <div class="flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbOQmOCJYZCNi6B2awA0f4a1eQ8EX9RZFVcw9TofKLRkaUdE8GwYlr3n5PMHvRVQ2W7qsNf8kfDcsrQdYOdV8jFDN7lEg7YZkYpSj6AbCAtDgIE2qetaDK_Z62oIyniZiTF1zPw1X7lP-Jgspwm6iSmq1KzbA3YBDaG3AtDcq04ts9SaOMnHoEQl8uaFtA7vfxTRxZjCjQssGmIj8LMo3QNXQ9TboSGfmtDUzoikrO-8LDfSY" alt="Hakau Udang Utuh" class="w-full h-40 object-cover rounded-md border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Hakau Udang Utuh</h3>
+                <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp25.000</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;m-detail-toast&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg">
+              <span data-design-text-token="label-lg">+ Keranjang</span>
+            </button>
+          </article>
+
+          <article class="shrink-0 w-72 snap-start flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm rotate-1 -translate-y-1">
+            <div class="flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsOg2QyTjRgYnrxGE21mgvpKWqcsUlpNqn6kQNHjcwAuO7DJdEeYjoe9g1TAj763AlXuZC2gug1ynFCMPzS2U8G4aqrzo9ivPOZKU1TTLOuKRaRY6D2U8Eh-yOI6klpanF3T03Ob_qCVbz2Hi5KVHceXLLkzrouBypId5JO8WlbNSLimu4QaZ0LPlfrp1Yc4TqcJI7bhcyjuOOA5sQf6xGvBMyEafivGibL1i9i5pBbsYnPM8_G0BZhpZh" alt="Lumpia Kulit Tahu" class="w-full h-40 object-cover rounded-md border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Lumpia Kulit Tahu</h3>
+                <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp24.000</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;m-detail-toast&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg">
+              <span data-design-text-token="label-lg">+ Keranjang</span>
+            </button>
+          </article>
+
+          <article class="shrink-0 w-72 snap-start flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm -rotate-1 translate-y-2">
+            <div class="flex flex-col gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLUzNRbVEXCtFcx7xf6--g1r4lrk6gqTix6LTmVxYXVNY9M1CCBIGL1eOy_h0AJj7WTrJqHOObKtQquYbBLaPYCht0-4n8HPr9-6J2i0EDhNpyiOVuQ7_P5RaEivVuqrTvYOf4JmH0D5kDo_OTXjV5pswwPUPPHEHzki3CMwNandNlbdy6ktLxtCI3D5wQqiTaE1SZwswFB-xtGDv2hLSgo9Kvd7zfXbgAGrk6D8Doy19c" alt="Chili Oil Toples 150g" class="w-full h-40 object-cover rounded-md border border-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Chili Oil Toples 150g</h3>
+                <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp28.000</span>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;m-detail-toast&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg">
+              <span data-design-text-token="label-lg">+ Keranjang</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <p id="m-detail-toast" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-3 py-2" role="status">
+        Ditambahkan ke keranjang belanja!
+      </p>
+
+    </main>
+
+    <!-- STICKY MOBILE ACTION BAR -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t-2 border-charcoal-ink px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center rounded-full bg-surface border-2 border-charcoal-ink p-0.5">
+        <button type="button" onclick="stepMQty(-1)" aria-label="Kurangi jumlah" class="w-9 h-9 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+        </button>
+        <span id="m-qty-val" class="w-7 text-center font-label text-label-lg tabular-nums">1</span>
+        <button type="button" onclick="stepMQty(1)" aria-label="Tambah jumlah" class="w-9 h-9 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </button>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;m-detail-toast&#39;).classList.remove(&#39;hidden&#39;)" class="flex-1 min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg">
+        <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let mQty = 1;
+    function toggleMobileFav(btn) {
+      const icon = btn.querySelector('span');
+      const isFav = icon.textContent === 'favorite';
+      icon.textContent = isFav ? 'favorite_border' : 'favorite';
+      btn.classList.toggle('text-primary', !isFav);
+    }
+    function setMobilePortion(btn, price) {
+      document.getElementById('m-detail-price').textContent = 'Rp' + price.toLocaleString('id-ID');
+      document.querySelectorAll('.mp-btn').forEach(b => b.className = 'mp-btn min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm');
+      btn.className = 'mp-btn min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm';
+    }
+    function setMobileSauce(btn) {
+      document.querySelectorAll('.ms-btn').forEach(b => b.className = 'ms-btn min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm');
+      btn.className = 'ms-btn min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm';
+    }
+    function stepMQty(d) {
+      mQty = Math.max(1, Math.min(20, mQty + d));
+      document.getElementById('m-qty-val').textContent = mQty;
+    }
+  </script>
+
+
+</body></html>

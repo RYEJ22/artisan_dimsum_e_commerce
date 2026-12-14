@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siomay Ayam Udang — Dapur BiteBite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF7F2',
+        'charcoal-ink': '#1E1E1E',
+        'chili-red': '#D93829',
+        'bamboo-gold': '#E5A93C',
+        'soft-beige': '#EDE5D9',
+        'primary': '#D93829',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B81F15',
+        'primary-container': '#FFDAD5',
+        'on-primary-container': '#410000',
+        'secondary': '#E5A93C',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#281900',
+        'surface': '#FAF7F2',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE5D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface': '#1E1E1E',
+        'on-surface-variant': '#474743',
+        'outline': '#787773',
+        'outline-variant': '#CDC6BA',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .cartoon-card-shadow { box-shadow: 4px 4px 0 0 #1E1E1E; }
+    .cartoon-pill-shadow { box-shadow: 2px 2px 0 0 #1E1E1E; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FLOATING PILL HEADER -->
+    <header class="sticky top-4 z-40 px-gutter-lg pointer-events-none">
+      <div class="pointer-events-auto max-w-[1160px] mx-auto px-gutter-lg h-16 rounded-full bg-surface border-2 border-charcoal-ink shadow-sm flex items-center justify-between gap-gutter-lg">
+        <a href="../dimsum-desktop/DimsumKeluargaDesktop.html" class="flex items-center gap-gutter-sm group rounded-full px-1">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="6" y="29" width="32" height="9" rx="4" fill="#E5A93C" stroke="#1E1E1E" stroke-width="2.2"></rect>
+            <path d="M10 29C10 19.5 15.2 13 22 13C28.8 13 34 19.5 34 29H10Z" fill="#FAF7F2" stroke="#1E1E1E" stroke-width="2.2" stroke-linejoin="round"></path>
+            <circle cx="18" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+            <circle cx="26" cy="22.5" r="1.4" fill="#1E1E1E"></circle>
+            <path d="M20 25C21 26.2 23 26.2 24 25" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg leading-none text-on-surface">Dapur BiteBite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dimsum Keluarga</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#menu" data-design-text-token="label-lg" class="px-4 py-2 rounded-full bg-surface-container font-label text-label-lg text-on-surface">Menu</a>
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#tentang-kami" data-design-text-token="label-lg" class="px-4 py-2 rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors duration-state-change">Tentang Kami</a>
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#kontak" data-design-text-token="label-lg" class="px-4 py-2 rounded-full font-label text-label-lg text-on-surface hover:bg-surface-container transition-colors duration-state-change">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-cart-btn" type="button" aria-label="Buka keranjang belanja" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border-2 border-charcoal-ink transition-colors duration-state-change hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-6 h-6 px-1 rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <a href="#aksi-pesan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2 rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Pesan Sekarang</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl">
+
+        <!-- Breadcrumb & Back Link -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm mb-gutter-lg">
+          <a href="../dimsum-desktop/DimsumKeluargaDesktop.html#menu" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Kembali ke Menu</span>
+          </a>
+          <span class="text-outline">/</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dimsum Kukus</span>
+          <span class="text-outline">/</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Siomay Ayam Udang</span>
+        </nav>
+
+        <!-- PRODUCT DETAIL SPLIT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Gallery -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="relative rounded-xl border-2 border-charcoal-ink bg-surface-container p-gutter-md">
+              <img id="main-product-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA3CKWd9q9oHlmFXCBKYN3nm0EtW9JHLUJRgTzXPaCt5gNJhYKjmHFvTqTHnJb2wWigucN9q3uQEBav1thRu2O2wr5oUYc15Ibxz7J5dY5um6QwSMX8yJbTma8Rin63ozOHgORwB2Je1Ym4-T3Mr75d1qR0FZCzykSfw-8xUus1K192wjWSc-dn-QLdVEElANUPGRhSqCMk_QppOfSRdgf3svTKAs-ZQLMP9KkLGs_TJyZ6mlU" alt="Siomay Ayam Udang hangat dalam klakat bambu" class="w-full h-[420px] object-cover rounded-lg border border-outline-variant">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="absolute top-6 left-6 inline-flex items-center px-3 py-1 rounded-full bg-secondary text-on-secondary border border-charcoal-ink font-label text-label-sm">
+                <span data-design-text-token="label-sm">Favorit Pelanggan</span>
+              </span>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <button type="button" onclick="swapGallery(&#39;../../images/siomay_ayam.jpg&#39;, this)" class="thumb-btn rounded-lg border-2 border-charcoal-ink p-1 bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3CKWd9q9oHlmFXCBKYN3nm0EtW9JHLUJRgTzXPaCt5gNJhYKjmHFvTqTHnJb2wWigucN9q3uQEBav1thRu2O2wr5oUYc15Ibxz7J5dY5um6QwSMX8yJbTma8Rin63ozOHgORwB2Je1Ym4-T3Mr75d1qR0FZCzykSfw-8xUus1K192wjWSc-dn-QLdVEElANUPGRhSqCMk_QppOfSRdgf3svTKAs-ZQLMP9KkLGs_TJyZ6mlU" alt="Tampilan siomay ayam udang" class="w-full h-24 object-cover rounded-md">
+              </button>
+              <button type="button" onclick="swapGallery(&#39;../../images/hero_dimsum.jpg&#39;, this)" class="thumb-btn rounded-lg border-2 border-outline-variant p-1 bg-surface hover:border-charcoal-ink">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB75BKW_3JNKsCye60OErZbmyMHIH6GXVflLEqU1TL22-K_N0DgV1XwzzLNJGEbHd5DrztTkW8lhHRdtrbtfBwLJ5yFLK9qcPn9FFPIkBn_Dtv2JgxrghQACG-lyyS1HHYlcXwoUs-Y6zxxHlqjWnx5WGtsaH-1M33HCA0tk5PI2HedCmZB-xJ3t-HTjfUVkxOC0Txkys9MOZEpOfx0nOsqrVYcmnWa3U1ciFAmAGmOi9T_pg" alt="Penyajian dengan chili oil" class="w-full h-24 object-cover rounded-md">
+              </button>
+              <button type="button" onclick="swapGallery(&#39;../../images/chili_oil.jpg&#39;, this)" class="thumb-btn rounded-lg border-2 border-outline-variant p-1 bg-surface hover:border-charcoal-ink">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLUzNRbVEXCtFcx7xf6--g1r4lrk6gqTix6LTmVxYXVNY9M1CCBIGL1eOy_h0AJj7WTrJqHOObKtQquYbBLaPYCht0-4n8HPr9-6J2i0EDhNpyiOVuQ7_P5RaEivVuqrTvYOf4JmH0D5kDo_OTXjV5pswwPUPPHEHzki3CMwNandNlbdy6ktLxtCI3D5wQqiTaE1SZwswFB-xtGDv2hLSgo9Kvd7zfXbgAGrk6D8Doy19c" alt="Chili oil pendamping" class="w-full h-24 object-cover rounded-md">
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Info & Key Actions -->
+          <div id="aksi-pesan" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success font-label text-label-sm">Tersedia • Dikukus Segar</span>
+                </div>
+                <button id="fav-btn" type="button" onclick="toggleFavorite(this)" aria-pressed="false" aria-label="Simpan ke favorit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border-2 border-charcoal-ink font-label text-label-sm hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                  <span>Simpan</span>
+                </button>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+                Siomay Ayam Udang
+              </h1>
+
+              <div class="flex items-baseline gap-gutter-md">
+                <span id="detail-price" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp22.000</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sudah termasuk 1 sachet Chili Oil</span>
+              </div>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Paduan daging paha ayam giling lembut dan potongan udang kupas segar, dibalut kulit pangsit tipis dengan taburan wortel parut. Gurih, kenyal, dan tanpa pengawet.
+              </p>
+            </div>
+
+            <!-- Variant Selection: Portion -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pilih Porsi</span>
+              <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Pilih porsi">
+                <button type="button" onclick="setDetailPortion(this, 22000, &#39;Isi 4 pcs&#39;)" class="portion-btn min-h-[44px] px-gutter-lg py-2 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-lg">
+                  Isi 4 pcs — Rp22.000
+                </button>
+                <button type="button" onclick="setDetailPortion(this, 42000, &#39;Isi 8 pcs&#39;)" class="portion-btn min-h-[44px] px-gutter-lg py-2 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-lg hover:border-charcoal-ink">
+                  Isi 8 pcs — Rp42.000
+                </button>
+                <button type="button" onclick="setDetailPortion(this, 60000, &#39;Isi 12 pcs (Box)&#39;)" class="portion-btn min-h-[44px] px-gutter-lg py-2 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-lg hover:border-charcoal-ink">
+                  Isi 12 pcs — Rp60.000
+                </button>
+              </div>
+            </div>
+
+            <!-- Sauce Choice -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pilih Saus Pendamping</span>
+              <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Pilih saus">
+                <button type="button" onclick="setDetailSauce(this, &#39;Chili Oil Rumahan&#39;)" class="sauce-btn min-h-[40px] px-gutter-md py-1.5 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm">Chili Oil Rumahan</button>
+                <button type="button" onclick="setDetailSauce(this, &#39;Saus Asam Manis&#39;)" class="sauce-btn min-h-[40px] px-gutter-md py-1.5 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm hover:border-charcoal-ink">Saus Asam Manis</button>
+                <button type="button" onclick="setDetailSauce(this, &#39;Campur Keduanya&#39;)" class="sauce-btn min-h-[40px] px-gutter-md py-1.5 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm hover:border-charcoal-ink">Campur Keduanya</button>
+              </div>
+            </div>
+
+            <!-- Quantity & Primary Key Actions -->
+            <div class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Jumlah Pesanan</span>
+                <div data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center rounded-full bg-surface border-2 border-charcoal-ink p-0.5">
+                  <button type="button" onclick="stepDetailQty(-1)" aria-label="Kurangi jumlah" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-container">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="detail-qty" class="w-10 text-center font-label text-label-lg text-on-surface tabular-nums">1</span>
+                  <button type="button" onclick="stepDetailQty(1)" aria-label="Tambah jumlah" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface hover:bg-surface-container">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <button type="button" onclick="addDetailToCart()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                </button>
+
+                <button type="button" onclick="directWhatsAppOrder()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-3 rounded-full bg-surface text-on-surface border-2 border-charcoal-ink font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Beli via WhatsApp</span>
+                </button>
+              </div>
+              <p id="detail-wa-feedback" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-3 py-2" role="status">
+                Pesanan langsung siap dikirim ke WhatsApp Dapur BiteBite!
+              </p>
+            </div>
+
+            <!-- Halal & Serving Info Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border-2 border-charcoal-ink flex flex-col gap-1">
+                <div class="flex items-center gap-1.5 text-success">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">100% Bahan Halal</h2>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Paha ayam halal, udang segar, minyak wijen, tepung tang mien. Bebas babi &amp; tanpa mirin.
+                </p>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border-2 border-charcoal-ink flex flex-col gap-1">
+                <div class="flex items-center gap-1.5 text-on-surface">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">soup_kitchen</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Saran Penyajian</h2>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Paling nikmat disantap hangat. Untuk hangatkan ulang, kukus 5–7 menit di api sedang.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RELATED ITEMS -->
+        <section class="mt-section pt-gutter-xl border-t-2 border-charcoal-ink">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-gutter-lg">Cocok Dinikmati Bersama</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-x-gutter-lg gap-y-gutter-xl py-gutter-md items-stretch">
+            <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm transition-transform duration-state-change lg:-translate-y-2 -rotate-1 hover:rotate-0 hover:-translate-y-3">
+              <div class="flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbOQmOCJYZCNi6B2awA0f4a1eQ8EX9RZFVcw9TofKLRkaUdE8GwYlr3n5PMHvRVQ2W7qsNf8kfDcsrQdYOdV8jFDN7lEg7YZkYpSj6AbCAtDgIE2qetaDK_Z62oIyniZiTF1zPw1X7lP-Jgspwm6iSmq1KzbA3YBDaG3AtDcq04ts9SaOMnHoEQl8uaFtA7vfxTRxZjCjQssGmIj8LMo3QNXQ9TboSGfmtDUzoikrO-8LDfSY" alt="Hakau Udang Utuh" class="w-full h-44 object-cover rounded-md border border-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Hakau Udang Utuh</h3>
+                  <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp25.000</span>
+                </div>
+              </div>
+              <button type="button" onclick="addRelated(&#39;hakau-udang&#39;, &#39;Hakau Udang Utuh&#39;, &#39;Isi 4 pcs&#39;, 25000)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">+ Keranjang</span>
+              </button>
+            </article>
+
+            <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm transition-transform duration-state-change lg:translate-y-3 rotate-1 hover:rotate-0 hover:translate-y-1">
+              <div class="flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsOg2QyTjRgYnrxGE21mgvpKWqcsUlpNqn6kQNHjcwAuO7DJdEeYjoe9g1TAj763AlXuZC2gug1ynFCMPzS2U8G4aqrzo9ivPOZKU1TTLOuKRaRY6D2U8Eh-yOI6klpanF3T03Ob_qCVbz2Hi5KVHceXLLkzrouBypId5JO8WlbNSLimu4QaZ0LPlfrp1Yc4TqcJI7bhcyjuOOA5sQf6xGvBMyEafivGibL1i9i5pBbsYnPM8_G0BZhpZh" alt="Lumpia Kulit Tahu" class="w-full h-44 object-cover rounded-md border border-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Lumpia Kulit Tahu</h3>
+                  <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp24.000</span>
+                </div>
+              </div>
+              <button type="button" onclick="addRelated(&#39;lumpia-tahu&#39;, &#39;Lumpia Kulit Tahu&#39;, &#39;Chili Oil&#39;, 24000)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">+ Keranjang</span>
+              </button>
+            </article>
+
+            <article class="h-full flex flex-col justify-between bg-surface-container rounded-lg border-2 border-charcoal-ink cartoon-card-shadow p-gutter-md gap-gutter-sm transition-transform duration-state-change lg:-translate-y-1 rotate-1 hover:rotate-0 hover:-translate-y-2">
+              <div class="flex flex-col gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLUzNRbVEXCtFcx7xf6--g1r4lrk6gqTix6LTmVxYXVNY9M1CCBIGL1eOy_h0AJj7WTrJqHOObKtQquYbBLaPYCht0-4n8HPr9-6J2i0EDhNpyiOVuQ7_P5RaEivVuqrTvYOf4JmH0D5kDo_OTXjV5pswwPUPPHEHzki3CMwNandNlbdy6ktLxtCI3D5wQqiTaE1SZwswFB-xtGDv2hLSgo9Kvd7zfXbgAGrk6D8Doy19c" alt="Chili Oil Toples 150g" class="w-full h-44 object-cover rounded-md border border-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Chili Oil Toples 150g</h3>
+                  <span data-design-text-token="title-md" class="font-label text-title-md text-on-surface tabular-nums">Rp28.000</span>
+                </div>
+              </div>
+              <button type="button" onclick="addRelated(&#39;chili-oil&#39;, &#39;Chili Oil Toples 150g&#39;, &#39;Pedas Sedang&#39;, 28000)" class="w-full min-h-[40px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink cartoon-pill-shadow font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">+ Keranjang</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- SHELL FOOTER -->
+    <footer class="bg-charcoal-ink text-warm-cream border-t-2 border-charcoal-ink mt-section">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-beige">© 2026 Dapur BiteBite • WhatsApp +62 812-3456-7890</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-soft-beige">Bintaro Jaya Sektor 7 • Selasa–Minggu 09.00–20.00 WIB</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- CART DRAWER -->
+  <dialog id="cart-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-title" class="m-0 ml-auto h-full max-h-none w-full max-w-md bg-surface text-on-surface border-l-2 border-charcoal-ink p-0 backdrop:bg-charcoal-ink/40">
+    <div class="flex flex-col h-full">
+      <header class="flex items-center justify-between p-gutter-lg border-b-2 border-charcoal-ink bg-surface-container-low">
+        <h2 id="drawer-right-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Keranjang Belanja</h2>
+        <button id="close-cart-btn" type="button" aria-label="Tutup keranjang" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border-2 border-charcoal-ink hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+      <footer class="p-gutter-lg border-t-2 border-charcoal-ink bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-lg text-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-headline text-headline-md text-on-surface tabular-nums">Rp47.000</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;wa-msg&#39;).classList.remove(&#39;hidden&#39;)" class="w-full min-h-[48px] rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg hover:bg-primary-hover">
+          <span>Pesan via WhatsApp</span>
+        </button>
+        <p id="wa-msg" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-3 py-2">Ringkasan pesanan siap dikirim ke WhatsApp!</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    const cart = [
+      { id: 'siomay-ayam', name: 'Siomay Ayam Udang', variant: 'Isi 4 pcs', price: 22000, qty: 1 },
+      { id: 'hakau-udang', name: 'Hakau Udang Utuh', variant: 'Isi 4 pcs', price: 25000, qty: 1 }
+    ];
+    let selectedPortion = 'Isi 4 pcs', selectedPrice = 22000, selectedSauce = 'Chili Oil Rumahan', detailQty = 1;
+    const drawer = document.getElementById('cart-drawer');
+    document.getElementById('open-cart-btn').addEventListener('click', () => { renderCart(); drawer.showModal(); });
+    document.getElementById('close-cart-btn').addEventListener('click', () => drawer.close());
+
+    function fmt(n) { return 'Rp' + n.toLocaleString('id-ID'); }
+    function swapGallery(src, btn) {
+      document.getElementById('main-product-img').src = src;
+      document.querySelectorAll('.thumb-btn').forEach(b => b.className = 'thumb-btn rounded-lg border-2 border-outline-variant p-1 bg-surface hover:border-charcoal-ink');
+      btn.className = 'thumb-btn rounded-lg border-2 border-charcoal-ink p-1 bg-surface-container';
+    }
+    function toggleFavorite(btn) {
+      const active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!active));
+      btn.querySelector('span.material-symbols-outlined').textContent = active ? 'favorite_border' : 'favorite';
+      btn.classList.toggle('text-primary', !active);
+    }
+    function setDetailPortion(btn, price, label) {
+      selectedPrice = price; selectedPortion = label;
+      document.getElementById('detail-price').textContent = fmt(price);
+      document.querySelectorAll('.portion-btn').forEach(b => {
+        b.className = 'portion-btn min-h-[44px] px-gutter-lg py-2 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-lg hover:border-charcoal-ink';
+      });
+      btn.className = 'portion-btn min-h-[44px] px-gutter-lg py-2 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-lg';
+    }
+    function setDetailSauce(btn, sauce) {
+      selectedSauce = sauce;
+      document.querySelectorAll('.sauce-btn').forEach(b => {
+        b.className = 'sauce-btn min-h-[40px] px-gutter-md py-1.5 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm hover:border-charcoal-ink';
+      });
+      btn.className = 'sauce-btn min-h-[40px] px-gutter-md py-1.5 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm';
+    }
+    function stepDetailQty(d) {
+      detailQty = Math.max(1, Math.min(20, detailQty + d));
+      document.getElementById('detail-qty').textContent = detailQty;
+    }
+    function addDetailToCart() {
+      const variant = `${selectedPortion} • ${selectedSauce}`;
+      cart.push({ id: 'siomay-ayam', name: 'Siomay Ayam Udang', variant, price: selectedPrice, qty: detailQty });
+      renderCart(); drawer.showModal();
+    }
+    function addRelated(id, name, variant, price) {
+      cart.push({ id, name, variant, price, qty: 1 });
+      renderCart(); drawer.showModal();
+    }
+    function directWhatsAppOrder() {
+      document.getElementById('detail-wa-feedback').classList.remove('hidden');
+    }
+    function renderCart() {
+      const box = document.getElementById('cart-items-container');
+      let sum = 0, cnt = 0;
+      box.innerHTML = cart.map((it, i) => {
+        sum += it.price * it.qty; cnt += it.qty;
+        return `<div class="flex items-center justify-between p-gutter-md rounded-md bg-surface border-2 border-charcoal-ink"><div><div class="font-title text-title-md">${it.name}</div><div class="font-body text-body-md text-on-surface-variant">${it.variant} • ${fmt(it.price)}</div></div><span class="font-label text-label-lg tabular-nums">x${it.qty}</span></div>`;
+      }).join('');
+      document.getElementById('cart-subtotal').textContent = fmt(sum);
+      document.getElementById('cart-count-badge').querySelector('span').textContent = cnt;
+    }
+    renderCart();
+  </script>
+
+
+</body></html>

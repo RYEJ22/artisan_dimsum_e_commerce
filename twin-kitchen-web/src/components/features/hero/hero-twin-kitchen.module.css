@@ -1,0 +1,45 @@
+.sandwichStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding-block: 0.5rem;
+  overflow-x: clip;
+}
+
+.wordmark {
+  grid-area: 1 / 1;
+  font-family: var(--font-fredoka), sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 11.5vw, 9.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.wordmarkBack {
+  z-index: 0;
+  color: color-mix(in srgb, var(--color-charcoal-ink) 90%, transparent);
+}
+
+.foodLayer {
+  grid-area: 1 / 1;
+  z-index: 10;
+  position: relative;
+  width: min(100%, clamp(18rem, 52vw, 34rem));
+  height: clamp(16rem, 42vw, 28rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wordmarkFront {
+  z-index: 20;
+  pointer-events: none;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px var(--color-charcoal-ink);
+  paint-order: stroke fill;
+}

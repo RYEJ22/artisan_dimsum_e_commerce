@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF7F2',
+        'charcoal-ink': '#1E1E1E',
+        'chili-red': '#D93829',
+        'bamboo-gold': '#E5A93C',
+        'soft-beige': '#EDE5D9',
+        'primary': '#D93829',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B81F15',
+        'primary-container': '#FFDAD5',
+        'on-primary-container': '#410000',
+        'secondary': '#E5A93C',
+        'on-secondary': '#1E1E1E',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#281900',
+        'surface': '#FAF7F2',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE5D9',
+        'surface-container-high': '#E5E2DD',
+        'on-surface': '#1E1E1E',
+        'on-surface-variant': '#474743',
+        'outline': '#787773',
+        'outline-variant': '#CDC6BA',
+        'success': '#2E6F40',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Spline Sans"', 'sans-serif'],
+        'label': ['"Spline Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- COMPACT CHECKOUT HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b-2 border-charcoal-ink">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../dimsum-mobile/DimsumKeluargaMobile.html" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface border-2 border-charcoal-ink">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Checkout Pesanan</span>
+        <span class="w-11"></span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 1. Alamat -->
+      <section class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col gap-gutter-sm">
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Data Pengiriman</h1>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Nama Pemesan</span>
+          <input type="text" value="Rina Sari" class="rounded-md bg-surface border-2 border-charcoal-ink px-3 py-2 font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Nomor WhatsApp</span>
+          <input type="tel" value="0812-3456-7890" class="rounded-md bg-surface border-2 border-charcoal-ink px-3 py-2 font-body text-body-md tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Alamat Lengkap</span>
+          <textarea rows="2" class="rounded-md bg-surface border-2 border-charcoal-ink px-3 py-2 font-body text-body-md">Jl. Bintaro Utama 3A No. 14, Tangerang Selatan</textarea>
+        </label>
+      </section>
+
+      <!-- 2. Pengiriman & Jam Antar -->
+      <section class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. Pengiriman &amp; Jam Antar</h2>
+        <div class="grid grid-cols-1 gap-gutter-xs">
+          <button type="button" onclick="mShip(this, 15000)" class="ms-ship flex items-center justify-between p-gutter-sm rounded-md bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink">
+            <span class="font-label text-label-lg">Kurir Instan (1–2 jam)</span>
+            <span class="font-label text-label-lg tabular-nums">Rp15.000</span>
+          </button>
+          <button type="button" onclick="mShip(this, 8000)" class="ms-ship flex items-center justify-between p-gutter-sm rounded-md bg-surface text-on-surface border-2 border-outline-variant">
+            <span class="font-label text-label-lg">Kurir Sameday</span>
+            <span class="font-label text-label-lg tabular-nums">Rp8.000</span>
+          </button>
+          <button type="button" onclick="mShip(this, 0)" class="ms-ship flex items-center justify-between p-gutter-sm rounded-md bg-surface text-on-surface border-2 border-outline-variant">
+            <span class="font-label text-label-lg">Ambil di Dapur</span>
+            <span class="font-label text-label-lg">Gratis</span>
+          </button>
+        </div>
+
+        <span class="font-label text-label-sm text-on-surface pt-1">Jam Antar</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="mSlot(this)" class="ms-slot min-h-[40px] px-3 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm">10.00–12.00</button>
+          <button type="button" onclick="mSlot(this)" class="ms-slot min-h-[40px] px-3 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">13.00–15.00</button>
+          <button type="button" onclick="mSlot(this)" class="ms-slot min-h-[40px] px-3 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">16.00–18.00</button>
+        </div>
+      </section>
+
+      <!-- 3. Pembayaran -->
+      <section class="p-gutter-md rounded-lg bg-surface-container border-2 border-charcoal-ink flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Metode Pembayaran</h2>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" onclick="mPay(this)" class="ms-pay min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm">QRIS</button>
+          <button type="button" onclick="mPay(this)" class="ms-pay min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">Transfer Bank</button>
+          <button type="button" onclick="mPay(this)" class="ms-pay min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm">COD</button>
+        </div>
+      </section>
+
+      <!-- 4. Ringkasan -->
+      <section class="p-gutter-md rounded-lg bg-surface-container-low border-2 border-charcoal-ink flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-1">Ringkasan Pesanan</h2>
+        <div class="flex justify-between font-body text-body-md">
+          <span>Siomay Ayam Udang (x2)</span>
+          <span class="tabular-nums">Rp44.000</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md">
+          <span>Hakau Udang Utuh (x1)</span>
+          <span class="tabular-nums">Rp25.000</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md">
+          <span>Chili Oil 150g (x1)</span>
+          <span class="tabular-nums">Rp28.000</span>
+        </div>
+        <div class="flex justify-between font-body text-body-md pt-2 border-t border-outline-variant">
+          <span>Ongkos Kirim</span>
+          <span id="m-ship-fee" class="tabular-nums">Rp15.000</span>
+        </div>
+      </section>
+
+      <p id="m-wa-done" class="hidden text-center font-label text-label-sm text-success bg-success-container border border-success rounded-md px-3 py-2" role="status">
+        Pesanan siap dikirim ke WhatsApp Dapur BiteBite!
+      </p>
+
+    </main>
+
+    <!-- STICKY MOBILE CHECKOUT CTA -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t-2 border-charcoal-ink px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span class="font-label text-label-sm text-on-surface-variant">Total Bayar</span>
+        <span id="m-grand-total" class="font-title text-title-lg text-on-surface tabular-nums">Rp112.000</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;m-wa-done&#39;).classList.remove(&#39;hidden&#39;)" class="min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary border-2 border-charcoal-ink font-label text-label-lg">
+        <span data-design-text-token="label-lg">Kirim via WhatsApp</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const mSub = 97000;
+    function mShip(btn, fee) {
+      document.querySelectorAll('.ms-ship').forEach(b => b.className = 'ms-ship flex items-center justify-between p-gutter-sm rounded-md bg-surface text-on-surface border-2 border-outline-variant');
+      btn.className = 'ms-ship flex items-center justify-between p-gutter-sm rounded-md bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink';
+      document.getElementById('m-ship-fee').textContent = fee === 0 ? 'Gratis' : 'Rp' + fee.toLocaleString('id-ID');
+      document.getElementById('m-grand-total').textContent = 'Rp' + (mSub + fee).toLocaleString('id-ID');
+    }
+    function mSlot(btn) {
+      document.querySelectorAll('.ms-slot').forEach(b => b.className = 'ms-slot min-h-[40px] px-3 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm');
+      btn.className = 'ms-slot min-h-[40px] px-3 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm';
+    }
+    function mPay(btn) {
+      document.querySelectorAll('.ms-pay').forEach(b => b.className = 'ms-pay min-h-[40px] px-4 rounded-full bg-surface text-on-surface border-2 border-outline-variant font-label text-label-sm');
+      btn.className = 'ms-pay min-h-[40px] px-4 rounded-full bg-charcoal-ink text-warm-cream border-2 border-charcoal-ink font-label text-label-sm';
+    }
+  </script>
+
+
+</body></html>
