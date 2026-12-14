@@ -4,11 +4,22 @@ import { BrandStorySection } from "@/components/features/home/brand-story-sectio
 import { PromoBundleSection } from "@/components/features/home/promo-bundle-section";
 import { BestSellerSection } from "@/components/features/menu/best-seller-section";
 import { MenuCatalog } from "@/components/features/menu/menu-catalog";
+import { ReviewsSection } from "@/components/features/reviews/reviews-section";
+import { getApprovedReviewsSummary } from "@/lib/data/reviews";
 import { getStorefrontCatalog } from "@/lib/data/storefront";
 
 export default async function HomePage(): Promise<ReactElement> {
-  const { products, isSampleData } = await getStorefrontCatalog();
+  const [{ products, isSampleData }, reviewsSummary] = await Promise.all([
+    getStorefrontCatalog(),
+    getApprovedReviewsSummary(),
+  ]);
+
   const bestSellers = products.filter((product) => product.isBestSeller);
+  const productOptions = products.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+  }));
 
   return (
     <>
@@ -17,6 +28,7 @@ export default async function HomePage(): Promise<ReactElement> {
       <MenuCatalog products={products} isSampleData={isSampleData} />
       <BrandStorySection />
       <PromoBundleSection />
+      <ReviewsSection summary={reviewsSummary} productOptions={productOptions} />
     </>
   );
 }

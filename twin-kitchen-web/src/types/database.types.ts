@@ -30,6 +30,7 @@ export type OrderStatus =
   | "delivering"
   | "completed"
   | "cancelled";
+export type ReviewStatus = "pending" | "approved" | "rejected";
 
 export interface Database {
   public: {
@@ -340,6 +341,65 @@ export interface Database {
             columns: ["variant_id"];
             isOneToOne: false;
             referencedRelation: "product_variants";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      product_reviews: {
+        Row: {
+          id: string;
+          product_id: string;
+          order_code: string | null;
+          customer_name: string;
+          rating: number;
+          comment: string;
+          taste_metric_1_label: string;
+          taste_metric_1_score: number;
+          taste_metric_2_label: string;
+          taste_metric_2_score: number;
+          is_verified_buyer: boolean;
+          status: ReviewStatus;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          order_code?: string | null;
+          customer_name: string;
+          rating: number;
+          comment: string;
+          taste_metric_1_label?: string;
+          taste_metric_1_score: number;
+          taste_metric_2_label?: string;
+          taste_metric_2_score: number;
+          is_verified_buyer?: boolean;
+          status?: ReviewStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          order_code?: string | null;
+          customer_name?: string;
+          rating?: number;
+          comment?: string;
+          taste_metric_1_label?: string;
+          taste_metric_1_score?: number;
+          taste_metric_2_label?: string;
+          taste_metric_2_score?: number;
+          is_verified_buyer?: boolean;
+          status?: ReviewStatus;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
             referencedColumns: ["id"];
           },
         ];

@@ -1,0 +1,47 @@
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(100vw, 460px);
+  padding: 0;
+  border: 0;
+  border-left: var(--border-ink);
+  background-color: var(--color-warm-cream);
+  color: var(--color-charcoal-ink);
+  transform: translateX(100%);
+  opacity: 0;
+  transition:
+    transform var(--duration-drawer-exit) var(--ease-exit),
+    opacity var(--duration-drawer-exit) var(--ease-exit),
+    overlay var(--duration-drawer-exit) allow-discrete,
+    display var(--duration-drawer-exit) allow-discrete;
+}
+
+.drawer[open] {
+  transform: translateX(0);
+  opacity: 1;
+  transition:
+    transform var(--duration-drawer-enter) var(--ease-enter),
+    opacity var(--duration-drawer-enter) var(--ease-enter),
+    overlay var(--duration-drawer-enter) allow-discrete,
+    display var(--duration-drawer-enter) allow-discrete;
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.drawer::backdrop {
+  background-color: color-mix(in srgb, var(--color-charcoal-ink) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer[open] {
+    transition: none;
+    transform: none;
+  }
+}
