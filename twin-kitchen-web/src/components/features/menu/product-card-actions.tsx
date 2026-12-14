@@ -62,10 +62,10 @@ export function ProductCardActions({
                 key={variant.id}
                 type="button"
                 onClick={() => setSelectedVariant(variant)}
-                className={`min-h-9 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                className={`min-h-11 rounded-full border-2 px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
                   isSelected
-                    ? "bg-ink text-surface ink-outline"
-                    : "bg-surface text-ink border border-border hover:border-ink"
+                    ? "border-charcoal-ink bg-charcoal-ink text-surface"
+                    : "border-outline-variant bg-surface text-ink hover:border-charcoal-ink"
                 }`}
               >
                 {variant.label}
@@ -89,7 +89,7 @@ export function ProductCardActions({
         </span>
       </div>
 
-      <footer className="flex items-center justify-between gap-2 border-t border-border pt-3">
+      <footer className="flex items-center justify-between gap-2 border-t border-outline-variant pt-3">
         {!compact && !isSoldOut ? (
           <QuantityStepper
             value={qty}

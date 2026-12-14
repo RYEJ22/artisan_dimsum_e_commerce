@@ -114,6 +114,16 @@ function mapVariantRow(row: ProductVariantRow): ProductVariantItem {
   };
 }
 
+const PRODUCT_IMAGE_BY_SLUG: Record<string, string> = {
+  "siomay-ayam-udang": "/images/menu/siomay-ayam-udang.jpg",
+  "hakau-udang-utuh": "/images/menu/hakau-udang-utuh.jpg",
+  "lumpia-kulit-tahu": "/images/menu/lumpia-kulit-tahu.jpg",
+  "ekado-telur-puyuh": "/images/menu/ekado-telur-puyuh.jpg",
+  "dimsum-frozen-mix": "/images/menu/dimsum-frozen-mix.jpg",
+  "paket-hemat-keluarga": "/images/menu/paket-hemat-keluarga.jpg",
+  "chili-oil-toples-150g": "/images/menu/chili-oil-toples.jpg",
+};
+
 function mapProductRow(
   row: ProductRow,
   variantRows: readonly ProductVariantRow[],
@@ -124,10 +134,12 @@ function mapProductRow(
     return null;
   }
 
+  const fallbackImage =
+    PRODUCT_IMAGE_BY_SLUG[row.slug] ?? "/images/menu/siomay-ayam-udang.jpg";
   const imagePath =
     row.image_url && row.image_url.trim().length > 0
       ? row.image_url
-      : "/images/hero-dimsum.png";
+      : fallbackImage;
 
   return {
     id: row.id,

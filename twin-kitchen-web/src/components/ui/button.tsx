@@ -6,11 +6,11 @@ export type ButtonSize = "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-accent-ink cta-offset hover:bg-accent-hover hover:-translate-y-0.5 active:translate-y-0",
+    "bg-accent text-accent-ink border-2 border-charcoal-ink cartoon-pill-shadow hover:bg-accent-hover hover:-translate-y-0.5 active:translate-y-0",
   secondary:
-    "bg-surface text-ink ink-outline hover:bg-surface-alt",
+    "bg-surface text-ink border-2 border-charcoal-ink hover:bg-surface-container",
   ghost:
-    "bg-transparent text-ink hover:bg-surface-alt border border-transparent",
+    "bg-transparent text-ink hover:bg-surface-container border-2 border-transparent",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

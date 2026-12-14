@@ -108,7 +108,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Daging paha ayam segar, udang kupas, kulit pangsit gandum, tepung tapioka, bawang putih, minyak wijen, kaldu jamur, wortel parut. Tanpa babi, tanpa mirin, tanpa pengawet.",
     servingSuggestion:
       "Nikmati hangat dengan chili oil atau saus sambal cuka racikan dapur. Untuk kemasan beku, kukus 10-12 menit di klakat bambu atau panci kukusan panas.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/siomay-ayam-udang.jpg",
     imageAlt: "Siomay Ayam Udang Twin Kitchen",
     isBestSeller: true,
     highlightBadge: "Favorit Pelanggan",
@@ -142,7 +142,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Udang segar kupas utuh, tepung tang mien, tepung tapioka, putih telur, minyak wijen, bawang putih, garam laut, dan lada putih. Tanpa babi, tanpa mirin, tanpa pengawet.",
     servingSuggestion:
       "Kukus di atas alas daun pisang atau kertas roti berlubang selama 8-10 menit agar kulit tidak lengket. Paling nikmat disantap selagi kulit kenyal hangat.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/hakau-udang-utuh.jpg",
     imageAlt: "Hakau Udang Utuh Twin Kitchen",
     isBestSeller: true,
     highlightBadge: "Favorit Pelanggan",
@@ -176,7 +176,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Kembang tahu kering berkualitas, paha ayam cincang, jamur shiitake, bengkuang, daun bawang, minyak wijen, kecap asin halal, saus tiram halal. Tanpa babi, tanpa mirin, tanpa pengawet.",
     servingSuggestion:
       "Enak disantap langsung selagi dikukus hangat, atau goreng sebentar hingga kulit tahu garing keemasan sebelum dicocol chili oil.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/lumpia-kulit-tahu.jpg",
     imageAlt: "Lumpia Kulit Tahu Twin Kitchen",
     isBestSeller: true,
     variants: [
@@ -201,7 +201,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Telur puyuh rebus utuh, daging paha ayam cincang, kembang tahu tipis, daun bawang ikat, bawang putih, minyak wijen, dan lada putih. Tanpa babi, tanpa mirin, tanpa pengawet.",
     servingSuggestion:
       "Kukus 10 menit atau goreng dengan api sedang hingga kecokelatan. Cocok jadi camilan sore bersama teh hangat di rumah.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/ekado-telur-puyuh.jpg",
     imageAlt: "Ekado Telur Puyuh Twin Kitchen",
     isBestSeller: false,
     variants: [
@@ -226,7 +226,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Campuran siomay ayam udang, hakau udang utuh, dan lumpia kulit tahu buatan pagi hari, dikemas vakum kedap udara plus saus chili oil terpisah. Tanpa pengawet.",
     servingSuggestion:
       "Simpan di freezer suhu -18°C (tahan hingga 1 bulan). Saat ingin disantap, diamkan 10 menit di suhu ruang lalu kukus 10-12 menit hingga matang merata.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/dimsum-frozen-mix.jpg",
     imageAlt: "Dimsum Frozen Mix Vakum Twin Kitchen",
     isBestSeller: false,
     highlightBadge: "Siap Kirim Luar Kota",
@@ -260,7 +260,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Kombinasi siomay ayam udang, hakau udang utuh, lumpia kulit tahu, serta 2 pouch chili oil spesial Twin Kitchen dari bahan halal pilihan tanpa babi dan tanpa pengawet.",
     servingSuggestion:
       "Pas untuk suguhan kumpul keluarga atau arisan (4-6 orang). Pilih varian Siap Santap untuk area Taraju atau Frozen Vakum untuk stok freezer dan kiriman luar kota.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/paket-hemat-keluarga.jpg",
     imageAlt: "Paket Hemat Keluarga Twin Kitchen",
     isBestSeller: false,
     highlightBadge: "Hemat Rp17.000",
@@ -294,7 +294,7 @@ export const SAMPLE_CATALOG_PRODUCTS: readonly ProductItem[] = [
       "Minyak nabati bersih, cabai kering pilihan, bawang putih goreng renyah, biji wijen putih sangrai, ebi halus, garam, dan gula aren. Tanpa pengawet kimia.",
     servingSuggestion:
       "Aduk merata dari dasar toples sebelum dituang ke atas dimsum kukus, mie kuah, nasi hangat, atau tumisan. Simpan di suhu ruang sejuk dan tertutup rapat.",
-    imagePath: "/images/hero-dimsum.png",
+    imagePath: "/images/menu/chili-oil-toples.jpg",
     imageAlt: "Chili Oil Toples 150g Twin Kitchen",
     isBestSeller: true,
     highlightBadge: "Favorit Pelanggan",

@@ -26,12 +26,12 @@ export function ReviewCard({
 }: ReviewCardProps): ReactElement {
   const tiltClass =
     tiltDirection === "left"
-      ? "md:-rotate-1 md:hover:rotate-0 md:focus-within:rotate-0 motion-reduce:rotate-0"
-      : "md:rotate-1 md:hover:rotate-0 md:focus-within:rotate-0 motion-reduce:rotate-0";
+      ? "motion-safe:md:-rotate-1 motion-safe:md:hover:rotate-0 motion-safe:md:focus-within:rotate-0"
+      : "motion-safe:md:rotate-1 motion-safe:md:hover:rotate-0 motion-safe:md:focus-within:rotate-0";
 
   return (
     <article
-      className={`flex w-[min(86vw,340px)] shrink-0 snap-start flex-col justify-between gap-4 rounded-[22px] bg-surface ink-outline p-5 transition-transform duration-150 ease-out ${tiltClass}`}
+      className={`flex w-[min(86vw,340px)] shrink-0 snap-start flex-col justify-between gap-4 rounded-[22px] border-2 border-charcoal-ink bg-surface-container p-5 cartoon-card-shadow transition-transform duration-150 ease-out ${tiltClass}`}
     >
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
@@ -63,7 +63,7 @@ export function ReviewCard({
           ) : null}
         </div>
 
-        <span className="self-start rounded-full border border-ink bg-surface-alt px-3 py-0.5 text-xs font-semibold text-ink">
+        <span className="self-start rounded-full border border-charcoal-ink bg-surface px-3 py-0.5 text-xs font-semibold text-ink">
           {review.productName}
         </span>
 
@@ -74,7 +74,7 @@ export function ReviewCard({
 
       <div className="flex flex-col gap-3 border-t border-border pt-3">
         <div className="grid grid-cols-2 gap-2">
-          <div className="flex items-center justify-between gap-1.5 rounded-[10px] border border-border bg-surface-low px-2.5 py-1.5 text-xs">
+          <div className="flex items-center justify-between gap-1.5 rounded-[10px] border border-outline-variant bg-surface px-2.5 py-1.5 text-xs">
             <span className="truncate text-ink-muted">
               {review.tasteMetric1Label}
             </span>
@@ -83,7 +83,7 @@ export function ReviewCard({
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-1.5 rounded-[10px] border border-border bg-surface-low px-2.5 py-1.5 text-xs">
+          <div className="flex items-center justify-between gap-1.5 rounded-[10px] border border-outline-variant bg-surface px-2.5 py-1.5 text-xs">
             <span className="truncate text-ink-muted">
               {review.tasteMetric2Label}
             </span>

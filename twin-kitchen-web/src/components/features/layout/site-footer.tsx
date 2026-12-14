@@ -4,7 +4,7 @@ import { TwinDumplingsMark } from "@/components/ui/twin-dumplings-mark";
 
 export function SiteFooter(): ReactElement {
   return (
-    <footer className="border-t border-ink bg-ink text-surface">
+    <footer className="border-t-2 border-charcoal-ink bg-ink text-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-6">
         <div className="grid grid-cols-1 gap-8 border-b border-outline pb-10 md:grid-cols-12">
           <div className="flex flex-col gap-3 md:col-span-5">

@@ -33,7 +33,7 @@ export function HeroTwinKitchen(): ReactElement {
       </div>
 
       {/* Status pill beneath visual */}
-      <div className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-semibold tabular-nums text-ink ink-outline md:px-5 md:py-2 md:text-sm">
+      <div className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal-ink bg-surface px-4 py-1.5 text-xs font-semibold tabular-nums text-ink cartoon-pill-shadow md:px-5 md:py-2 md:text-sm">
         <span
           className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"
           aria-hidden="true"

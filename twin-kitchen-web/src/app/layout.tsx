@@ -20,7 +20,7 @@ const splineSans = Spline_Sans({
 
 const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "700"],
   variable: "--font-space-mono",
   display: "swap",
 });

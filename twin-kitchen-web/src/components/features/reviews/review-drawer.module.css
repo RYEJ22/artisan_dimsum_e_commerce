@@ -17,6 +17,11 @@
     display var(--duration-drawer-exit) allow-discrete;
 }
 
+.drawer:not([open]) {
+  display: none;
+  pointer-events: none;
+}
+
 .drawer[open] {
   transform: translateX(0);
   opacity: 1;

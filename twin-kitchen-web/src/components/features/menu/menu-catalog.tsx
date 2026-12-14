@@ -30,13 +30,13 @@ export function MenuCatalog({
   return (
     <section
       id="menu"
-      className="mx-auto max-w-[1200px] scroll-mt-24 px-4 py-12 md:px-6 md:py-16"
+      className="mx-auto max-w-[1200px] scroll-mt-24 px-4 py-16 md:px-6"
     >
       <div className="mb-8 flex flex-col gap-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-[28px] font-semibold leading-[34px] text-ink md:text-[36px] md:leading-[44px]">
+              <h2 className="font-headline text-[28px] font-semibold leading-[34px] text-ink md:text-[36px] md:leading-[44px]">
                 Menu Lengkap
               </h2>
               {isSampleData ? (
@@ -65,9 +65,9 @@ export function MenuCatalog({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 py-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       )}

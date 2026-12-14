@@ -23,7 +23,7 @@ export function QuantityStepper({
 
   return (
     <div
-      className="inline-flex items-center rounded-full bg-surface ink-outline p-0.5"
+      className="inline-flex items-center rounded-full bg-surface border-2 border-charcoal-ink p-0.5"
       role="group"
       aria-label={`Atur jumlah ${itemLabel}`}
     >
@@ -32,7 +32,7 @@ export function QuantityStepper({
         disabled={!canDecrement}
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label={`Kurangi jumlah ${itemLabel}`}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Minus className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -47,7 +47,7 @@ export function QuantityStepper({
         disabled={!canIncrement}
         onClick={() => onChange(Math.min(max, value + 1))}
         aria-label={`Tambah jumlah ${itemLabel}`}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Plus className="h-4 w-4" aria-hidden="true" />
       </button>

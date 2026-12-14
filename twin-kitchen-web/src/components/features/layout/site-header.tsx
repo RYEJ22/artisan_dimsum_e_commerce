@@ -14,7 +14,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 export function SiteHeader(): ReactElement {
   return (
     <header className="sticky top-3 z-40 px-4 md:top-4 md:px-6 pointer-events-none">
-      <div className="pointer-events-auto mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 rounded-full bg-surface px-3.5 ink-outline md:px-6">
+      <div className="pointer-events-auto mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 rounded-full border-2 border-charcoal-ink bg-surface px-3.5 cartoon-pill-shadow md:px-6">
         <div className="flex items-center gap-2">
           <MobileNavDrawer items={NAV_ITEMS} />
           <Link
@@ -26,7 +26,7 @@ export function SiteHeader(): ReactElement {
               className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5"
             />
             <div className="flex flex-col">
-              <span className="font-display text-lg font-semibold leading-none text-ink md:text-xl">
+              <span className="font-title text-lg font-semibold leading-none text-ink md:text-xl">
                 Twin Kitchen
               </span>
               <span className="hidden text-xs font-medium text-ink-muted sm:block">

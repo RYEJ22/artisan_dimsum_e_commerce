@@ -19,7 +19,7 @@ export function CategoryFilter({
     <div
       role="tablist"
       aria-label="Filter kategori menu"
-      className="flex items-center gap-2 overflow-x-auto pb-1"
+      className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:flex-wrap md:overflow-visible md:pb-0"
     >
       {MENU_CATEGORIES.map((category) => {
         const isActive = category.id === activeCategory;
@@ -30,10 +30,10 @@ export function CategoryFilter({
             role="tab"
             aria-selected={isActive}
             onClick={() => onSelect(category.id)}
-            className={`shrink-0 min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+            className={`shrink-0 min-h-11 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
               isActive
-                ? "bg-ink text-surface ink-outline"
-                : "bg-surface text-ink border border-border hover:border-ink hover:bg-surface-low"
+                ? "border-charcoal-ink bg-charcoal-ink text-surface cartoon-pill-shadow"
+                : "border-outline-variant bg-surface text-ink hover:border-charcoal-ink hover:bg-surface-container-low"
             }`}
           >
             {category.label}

@@ -83,13 +83,13 @@ export function ReviewsSection({
     <section
       id="ulasan"
       aria-labelledby="reviews-heading"
-      className="border-t border-border bg-surface-alt/55 py-14 md:py-20"
+      className="border-t-2 border-charcoal-ink bg-surface-container-low py-16"
     >
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 md:px-6">
         {/* Header Section */}
         <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
           <div className="flex flex-col gap-3">
-            <div className="inline-flex items-center gap-2 self-start rounded-full border-[1.5px] border-ink bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink">
+            <div className="inline-flex items-center gap-2 self-start rounded-full border-2 border-charcoal-ink bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink cartoon-pill-shadow">
               <Star
                 className="h-4 w-4 fill-warning text-warning"
                 aria-hidden="true"
@@ -106,7 +106,7 @@ export function ReviewsSection({
 
             <h2
               id="reviews-heading"
-              className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl"
+              className="font-headline text-3xl font-bold leading-tight text-ink sm:text-4xl"
             >
               Ulasan &amp; Rating Pelanggan
             </h2>
@@ -122,7 +122,7 @@ export function ReviewsSection({
                   type="button"
                   onClick={() => scrollTrack(-1)}
                   aria-label="Geser ulasan ke kiri"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface ink-outline text-ink transition-colors hover:bg-warning-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal-ink bg-surface text-ink cartoon-pill-shadow transition-colors hover:bg-warning-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -130,7 +130,7 @@ export function ReviewsSection({
                   type="button"
                   onClick={() => scrollTrack(1)}
                   aria-label="Geser ulasan ke kanan"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface ink-outline text-ink transition-colors hover:bg-warning-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal-ink bg-surface text-ink cartoon-pill-shadow transition-colors hover:bg-warning-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -162,10 +162,10 @@ export function ReviewsSection({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedFilter(chip.id)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:text-sm ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-charcoal-ink px-4 py-2 text-xs font-semibold cartoon-pill-shadow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:text-sm ${
                   isSelected
-                    ? "bg-ink text-surface ink-outline"
-                    : "border border-ink bg-surface text-ink hover:bg-surface-low"
+                    ? "bg-charcoal-ink text-surface"
+                    : "bg-surface text-ink hover:bg-surface-container"
                 }`}
               >
                 {chip.dotClass ? (
@@ -182,7 +182,7 @@ export function ReviewsSection({
 
         {/* Horizontal Rolling Cards or Empty State */}
         {summary.totalCount === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-[24px] bg-surface ink-outline p-8 text-center md:p-10">
+          <div className="flex flex-col items-center gap-4 rounded-[24px] border-2 border-charcoal-ink bg-surface p-8 text-center cartoon-card-shadow md:p-10">
             <div className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-ink bg-warning-container text-ink">
               <Star
                 className="h-6 w-6 fill-warning text-warning"
@@ -235,7 +235,7 @@ export function ReviewsSection({
           <div className="flex flex-col gap-3">
             <div
               ref={trackRef}
-              className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 py-4"
+              className="flex snap-x snap-mandatory gap-5 overflow-x-auto no-scrollbar px-2 py-6"
             >
               {filteredReviews.map((review, index) => (
                 <ReviewCard
@@ -252,7 +252,7 @@ export function ReviewsSection({
                   type="button"
                   onClick={() => scrollTrack(-1)}
                   aria-label="Geser ulasan ke kiri"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface ink-outline text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal-ink bg-surface text-ink cartoon-pill-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -260,7 +260,7 @@ export function ReviewsSection({
                   type="button"
                   onClick={() => scrollTrack(1)}
                   aria-label="Geser ulasan ke kanan"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface ink-outline text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal-ink bg-surface text-ink cartoon-pill-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

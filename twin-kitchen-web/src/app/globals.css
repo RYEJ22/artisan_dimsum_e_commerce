@@ -31,8 +31,8 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-full: 9999px;
-  --border-ink: 1.5px solid var(--color-charcoal-ink);
-  --shadow-cta: 2px 3px 0 0 var(--color-charcoal-ink);
+  --border-ink: 2px solid var(--color-charcoal-ink);
+  --shadow-cta: 2px 2px 0 0 var(--color-charcoal-ink);
 
   /* Motion */
   --duration-micro: 150ms;
@@ -67,9 +67,37 @@
   --color-danger-container: var(--color-error-container);
   --color-on-danger-container: var(--color-on-error-container);
 
+  /* Stitch token aliases */
+  --color-charcoal-ink: var(--color-charcoal-ink);
+  --color-surface-container: var(--color-soft-beige);
+  --color-surface-container-low: var(--color-surface-low);
+  --color-surface-container-high: var(--color-surface-high);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-outline-variant: var(--color-outline-variant);
+
   --font-display: var(--font-fredoka), sans-serif;
+  --font-headline: var(--font-fredoka), sans-serif;
+  --font-title: var(--font-fredoka), sans-serif;
   --font-sans: var(--font-spline-sans), sans-serif;
+  --font-body: var(--font-spline-sans), sans-serif;
+  --font-label: var(--font-spline-sans), sans-serif;
   --font-mono: var(--font-space-mono), monospace;
+}
+
+@utility cartoon-card-shadow {
+  box-shadow: 4px 4px 0 0 var(--color-charcoal-ink);
+}
+
+@utility cartoon-pill-shadow {
+  box-shadow: 2px 2px 0 0 var(--color-charcoal-ink);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 html {
